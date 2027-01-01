@@ -1,0 +1,30 @@
+:root { --red: #d62f3a; --gold: #f6c945; --green: #14533a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #12324a; font-family: system-ui, sans-serif; display: flex; justify-content: center; }
+main { width: 100%; max-width: 400px; padding: 16px; }
+h1 { text-align: center; color: var(--red); font: 700 1.4rem Georgia, serif; }
+#out { height: 140px; display: flex; align-items: flex-end; justify-content: flex-end; font-size: 2.6rem; font-weight: 600; word-break: break-all; margin-bottom: 12px; }
+#pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+button { height: 64px; border: 1px solid #cfe4fa; border-radius: 20px; background: #fff; color: var(--green); font: 600 1.5rem system-ui; box-shadow: 0 4px 12px rgba(30,120,220,.2); cursor: pointer; }
+button:active { transform: scale(.94); }
+.op { background: var(--red); color: #fff; }
+.eq { background: var(--gold); grid-column: span 2; }
+
+/* telj azra9 yelma3 */
+.flake { position: fixed; top: -12px; border-radius: 50%; background: #7cc4ff; box-shadow: 0 0 10px 4px rgba(30,144,255,.45); pointer-events: none; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(20px, 105vh); } }
+
+/* cadeau mta3 Santa */
+dialog { border: 0; border-radius: 32px; width: min(340px, 92vw); text-align: center; overflow: hidden; background: linear-gradient(#fff, #eaf5ff); box-shadow: 0 20px 60px rgba(20,90,180,.35); }
+dialog::backdrop { background: rgba(225,240,255,.85); }
+#gift { position: relative; height: 250px; }
+.box, .lid { position: absolute; left: 50%; translate: -50% 0; background: linear-gradient(90deg, transparent 42%, var(--gold) 42% 58%, transparent 58%), linear-gradient(135deg, #ef4550, #b3141f); }
+.box { bottom: 8px; width: 160px; height: 110px; border-radius: 6px 6px 16px 16px; }
+.lid { bottom: 110px; width: 184px; height: 34px; border-radius: 10px; transition: .7s; animation: shake .4s 3; }
+.lid::before, .lid::after { content: ''; position: absolute; bottom: 30px; width: 44px; height: 30px; border: 10px solid var(--gold); border-radius: 50%; }
+.lid::before { right: 50%; }
+.lid::after { left: 50%; }
+#res { position: absolute; bottom: 130px; width: 100%; font-size: 2.6rem; font-weight: 800; color: #1668c7; text-shadow: 0 0 18px #9fd0ff; word-break: break-all; opacity: 0; transform: translateY(80px) scale(.2); transition: .8s .2s; }
+.opened .lid { transform: translate(110px, -90px) rotate(55deg); opacity: 0; animation: none; }
+.opened #res { opacity: 1; transform: none; }
+@keyframes shake { 25% { rotate: -7deg; } 75% { rotate: 7deg; } }
